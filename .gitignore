@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Runtime output (generated at each run — never commit)
+output/
+integration_test_output/
+
+# Word documents (input manuscripts and generated artifacts)
+*.docx
+*.doc
+~$*.docx
+~$*.doc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Claude Code internal
+.claude/
+
+# Misc
+*.log
+*.tmp
+main.txt
