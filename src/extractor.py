@@ -97,10 +97,15 @@ class DocxExtractor:
                         })
                 elif tag == 'r' and inside_change is None:
                     text = ''.join(
-                        t.text for t in child.xpath('.//w:t', namespaces=self.NAMESPACES) if t.text
+                        t.text for t in child.xpath('w:t', namespaces=self.NAMESPACES) if t.text
                     )
                     if text:
                         raw_segments.append({'type': 'text', 'text': text})
+                    # w:commentReference lives inside w:r — check it here
+                    for cr in child.xpath('w:commentReference', namespaces=self.NAMESPACES):
+                        cid = cr.get(f'{{{W}}}id')
+                        if cid is not None:
+                            raw_segments.append({'type': 'comment_ref', 'id': cid})
                 elif tag == 'commentReference':
                     cid = child.get(f'{{{W}}}id')
                     if cid is not None:

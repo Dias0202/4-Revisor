@@ -146,6 +146,7 @@ class ArtifactGenerator:
 
         for res in responses:
             row = table.add_row().cells
+            # comment_id is internal — display the comment text, not the ID
             row[0].text = str(res.get('comment', ''))
             row[1].text = str(res.get('response', ''))
             row[2].text = str(res.get('action', ''))
