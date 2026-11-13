@@ -131,7 +131,7 @@ Qualquer modelo disponível no Ollama. Testado com:
 
 ## Licença
 
-MIT — uso livre, inclusive comercial.
+[MIT](LICENSE) — uso livre, inclusive comercial.
 
 ---
 
